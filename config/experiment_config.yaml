@@ -1,0 +1,44 @@
+# Experiment configuration (all random seeds are controlled from here)
+improved_restarts: 2        # optimizer restarts for improved GPs
+baseline_restarts: 2        # reduced from 40-100 in the original scripts (see restart_study)
+
+regression:
+  datasets: [band_gap, eff_p, eff_n]      # eff_n = N-doped EFF without the 2 extreme outliers (>100)
+  n_splits: 5
+  n_repeats: 5              # main study: 5 x 5-fold, twin-aware (grouped_canonical)
+  protocol_repeats: 3       # random vs grouped_composition protocols
+  restart_repeats: 2
+  ablation_repeats: 3
+  seed: 0
+
+restart_study:
+  baseline: [0, 2, 5, 10, 20]
+  improved: [0, 1, 2, 5, 10]
+
+learning:
+  fractions: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+  reps: 10
+  models: [GP-original, GP-comp-ARD-M15, GP-comp-iso-M25, ET-comp, RF-comp, Mean-predictor]
+
+curves:
+  n_splits: 5
+  n_repeats: 3
+  restarts: 0
+
+scaling:
+  sizes: [20, 40, 60, 80, 100, 140]
+  reps: 3
+  models: [GP-original, GP-comp-ARD-M15, GP-comp-iso-M25, ET-comp, SVR-comp]
+
+bayesian_optimization:
+  datasets: [band_gap, eff_p, eff_n_full]   # band_gap pool = 105 stack-reversal-unique structures
+  n_init_fraction: 0.10
+  n_iterations: 30
+  seeds: 50
+  random_seeds: 200
+  orig_seeds: 20
+  methods: [random, orig_ei, ei, pi, ucb, greedy, ts]
+  sensitivity_seeds: 30
+  xi_fracs: [0.0, 0.01, 0.1, 0.3]
+  betas: [0.5, 1.0, 2.0, 4.0]
+  positional_seeds: 20
